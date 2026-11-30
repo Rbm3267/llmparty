@@ -385,6 +385,11 @@ function forwardRequest(config, index, req, res, requestData, startTime) {
       parsedReq.system = parsedReq.messages[systemMessageIndex].content;
       parsedReq.messages.splice(systemMessageIndex, 1);
     }
+    // Automatic prompt caching: caches the system prompt and chat history so
+    // each follow-up turn reads them back at a fraction of the input price.
+    if (!parsedReq.cache_control) {
+      parsedReq.cache_control = { type: 'ephemeral' };
+    }
   }
 
   // Inject session cache persistence
